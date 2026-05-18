@@ -1,0 +1,93 @@
+﻿@using CampusCore.Models
+@model HOD
+@{
+    ViewData["Title"] = "HODinfo";
+}
+
+
+    <style>
+        body {
+            background: linear-gradient(135deg,#4e73df,#1cc88a);
+            min-height: 100vh;
+        }
+
+        .register-card {
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+    </style>
+
+
+    <div class="container d-flex justify-content-center align-items-center" style="min-height:100vh;">
+
+        <div class="col-md-6">
+            <div class="card register-card">
+
+                <div class="card-header text-center bg-primary text-white">
+                    <h3>HOD Registration</h3>
+                </div>
+
+                <div class="card-body">
+
+                    <form method="post">
+
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" placeholder="Enter Full Name" asp-for="FullName">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Employee ID</label>
+                            <input type="text" class="form-control" placeholder="Enter Employee ID" asp-for="EmployeeId">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Department</label>
+                            <select class="form-select" asp-for="Department">
+                                <option selected value="">Select Department</option>
+                                <option value="CSE">CSE</option>
+                                <option value="IT">IT</option>
+                                <option value="ECE">ECE</option>
+                                <option value="ME">ME</option>
+                                <option value="CE">CE</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" placeholder="Enter Email" asp-for="Email">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <input type="text" class="form-control" placeholder="Enter Phone Number" asp-for="Phone"> 
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" placeholder="Enter Password" asp-for="Password">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Confirm Password</label>
+                            <input type="password" class="form-control" placeholder="Confirm Password" asp-for="ConfirmPassword">
+                        </div>
+
+                        <div class="d-grid">
+                            <input type="submit" value="Register" class="btn btn-success" />
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <div class="card-footer text-center">
+                <a class="btn btn-primary" asp-controller="admin" asp-action="adminlogin">Login</a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+

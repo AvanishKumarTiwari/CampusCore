@@ -1,0 +1,324 @@
+﻿<!DOCTYPE html>    
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - CampusCore</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Bootswatch theme (Bootstrap 5) for nicer base styling -->
+    <link href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.2/dist/minty/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/StudentManagementSystem.styles.css" asp-append-version="true" />
+
+    <style>
+        /* Theme variables - easy to extend */
+        :root {
+            --bg: #ffffff;
+            --surface: #f8fafc;
+            --text: #222831;
+            --muted: #6c757d;
+            --accent-1: #4e73df; /* blue */
+            --accent-2: #1cc88a; /* green */
+            --card-shadow: 0 6px 22px rgba(16,24,40,0.06);
+        }
+
+        .theme-dark {
+            --bg: #0f1724;
+            --surface: #0b1220;
+            --text: #e6eef8;
+            --muted: #9aa7b2;
+            --accent-1: #2563eb;
+            --accent-2: #06b6d4;
+            --card-shadow: 0 10px 30px rgba(2,6,23,0.6);
+        }
+
+        .theme-ocean {
+            --bg: #f3fbff;
+            --surface: linear-gradient(135deg,#3a86ff,#20c997);
+            --text: #083344;
+            --muted: #406b74;
+            --accent-1: #3a86ff;
+            --accent-2: #20c997;
+            --card-shadow: 0 8px 26px rgba(32,49,64,0.06);
+        }
+
+        /* Basic page styling using variables */
+        body {
+            background: var(--bg);
+            color: var(--text);
+            transition: background .25s ease, color .25s ease;
+        }
+
+        /* Top navbar uses a subtle gradient from accent colors */
+        .top-navbar {
+            background: linear-gradient(135deg,var(--accent-1),var(--accent-2));
+            box-shadow: 0 3px 14px rgba(2,6,23,0.08);
+        }
+
+        .navbar-brand {
+            font-weight: 600;
+            color: white !important;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.95) !important;
+        }
+
+        .nav-link:hover { opacity: .9; }
+
+        /* Tidy card style for centered forms */
+        .center-card {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 26px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+    </style>
+    @RenderSection("Styles", required: false)
+
+</head>
+
+<body>
+
+    @{
+        var cookies = ViewContext.HttpContext.Request.Cookies;
+        var authRole = (cookies["AuthRole"] ?? string.Empty);
+    }
+
+    <header>
+
+        <nav class="navbar navbar-expand-lg top-navbar">
+            <div class="container">
+
+                <a class="navbar-brand ml-10"  asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-mortarboard-fill"></i>
+                    CampusCore
+                </a>
+
+                <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav ms-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Students</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Courses</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
+
+                        @if (!string.IsNullOrEmpty(authRole))
+                        {
+                            <li class="nav-item">
+                                <form method="post" asp-controller="Admin" asp-action="Logout" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-light ms-2">Logout (@authRole)</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Admin" asp-action="AdminLogin">Admin Login</a>
+                            </li>
+                        }
+
+                        <li class="nav-item dropdown ms-2">
+                            <a class="nav-link dropdown-toggle" href="#" id="themeDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-palette-fill"></i>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="themeDropdown">
+                                <li><button class="dropdown-item theme-select" data-theme="">Default</button></li>
+                                <li><button class="dropdown-item theme-select" data-theme="theme-dark">Dark</button></li>
+                                <li><button class="dropdown-item theme-select" data-theme="theme-ocean">Ocean</button></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </nav>
+
+        <!-- sidebar moved into page container so it aligns with main content -->
+    </header>
+
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <aside class="col-lg-2 col-md-3 sidebar p-3 d-none d-md-block">
+                @{
+                    var currentController = (ViewContext.RouteData.Values["controller"] ?? string.Empty).ToString();
+                    var currentAction = (ViewContext.RouteData.Values["action"] ?? string.Empty).ToString();
+
+                    bool IsActive(string ctrl, string act = null)
+                    {
+                        var matchCtrl = string.Equals(currentController, ctrl, StringComparison.OrdinalIgnoreCase);
+                        if (act == null) return matchCtrl;
+                        var matchAct = string.Equals(currentAction, act, StringComparison.OrdinalIgnoreCase);
+                        return matchCtrl && matchAct;
+                    }
+                }
+
+                <h4 class="text-white mb-4">Admin Panel</h4>
+
+                
+
+                @if (!string.IsNullOrEmpty(authRole))
+                {
+                    <a class="@(IsActive("Admin", "AdminDashboard") ? "active sidebar-link" : "sidebar-link")" asp-controller="Admin" asp-action="AdminDashboard">
+                        <i class="bi bi-speedometer2"></i> Dashboard
+                    </a>
+                }
+                else
+                {
+                    <a class="@(IsActive("Home", "Index") ? "active sidebar-link" : "sidebar-link")" asp-controller="Home" asp-action="Index">
+                        <i class="bi bi-speedometer2"></i> Dashboard
+                    </a>
+                }
+
+                <a class="@(IsActive("Admin", "Users") ? "active sidebar-link" : "sidebar-link")" asp-controller="Admin" asp-action="Users">
+                    <i class="bi bi-people"></i> Users
+                </a>
+
+                <a class="@(IsActive("Admin", "GetAllAdmins") ? "active sidebar-link" : "sidebar-link")" asp-controller="Admin" asp-action="GetAllAdmins"><i class="bi bi-person-badge"></i> Admins</a>
+
+                <a class="@(IsActive("Admin", "Products") ? "active sidebar-link" : "sidebar-link")" asp-controller="Admin" asp-action="Products">
+                    <i class="bi bi-box"></i> Products
+                </a>
+
+                @if (string.IsNullOrEmpty(authRole))
+                {
+                    <a class="@(IsActive("Admin", "AdminLogin") ? "active sidebar-link" : "sidebar-link")" asp-controller="Admin" asp-action="AdminLogin">
+                        <i class="bi bi-box-arrow-in-right"></i> Login
+                    </a>
+
+                    <a class="@(IsActive("Admin", "AdminRegister") ? "active sidebar-link" : "sidebar-link")" asp-controller="Admin" asp-action="AdminRegister">
+                        <i class="bi bi-person-plus"></i> Register (Admin)
+                    </a>
+
+                    <a class="@(IsActive("HOD", "HODinfo") ? "active sidebar-link" : "sidebar-link")" asp-controller="HOD" asp-action="HODinfo">
+                        <i class="bi bi-person-badge"></i> Register (HOD)
+                    </a>
+                }
+                else
+                {
+                    <a class="sidebar-link" href="#"><i class="bi bi-person-circle"></i> @authRole</a>
+
+                    <form method="post" asp-controller="Admin" asp-action="Logout" style="display:inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-link sidebar-link p-0" style="color:inherit; text-decoration:none;">
+                            <i class="bi bi-box-arrow-right"></i> Logout
+                        </button>
+                    </form>
+                }
+            </aside>
+
+            <div class="col-lg-10 col-md-9">
+                <main role="main" class="pb-3">
+                    @RenderBody()
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Sidebar styling using theme variables */
+        .sidebar {
+            background: linear-gradient(135deg,var(--accent-1),var(--accent-2));
+            min-height: calc(100vh - 120px);
+            color: white;
+            padding-top: 20px;
+        }
+
+        .sidebar h4 { color: rgba(255,255,255,0.95); }
+
+        .sidebar-link {
+            color: rgba(255,255,255,0.95) !important;
+            display: block;
+            padding: 10px 6px;
+            text-decoration: none;
+            border-radius: 8px;
+            padding-left: .5rem;
+            transition: background .15s ease, transform .05s ease;
+        }
+
+        .sidebar-link i { margin-right: .6rem; }
+
+        .sidebar-link.active,
+        .sidebar-link:hover {
+            background: rgba(255,255,255,0.08);
+            color: #fff !important;
+            transform: translateX(4px);
+        }
+
+        /* small helper for centered form card pages */
+        .page-hero {
+            min-height: 420px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(78,115,223,0.12), rgba(28,200,138,0.08));
+            border-radius: 4px;
+            margin: 12px 0 28px;
+        }
+    </style>
+
+    <script>
+        // Theme picker: apply stored theme on load, and update on selection
+        (function(){
+            const applyTheme = (theme) => {
+                document.body.classList.remove('theme-dark', 'theme-ocean');
+                if (theme) document.body.classList.add(theme);
+            };
+
+            // restore
+            try {
+                const stored = localStorage.getItem('siteTheme') || '';
+                applyTheme(stored);
+            } catch(e) { /* ignore */ }
+
+            // wire up buttons
+            document.addEventListener('click', function(e){
+                const btn = e.target.closest && e.target.closest('.theme-select');
+                if (!btn) return;
+                const theme = btn.getAttribute('data-theme') || '';
+                applyTheme(theme);
+                try { localStorage.setItem('siteTheme', theme); } catch(e) {}
+            });
+        })();
+    </script>
+
+    <footer class="border-top footer text-muted">
+        <div class="container py-3">
+            &copy; 2026 - CampusCore
+        </div>
+    </footer>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

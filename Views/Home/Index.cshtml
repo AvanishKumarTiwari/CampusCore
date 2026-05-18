@@ -1,0 +1,213 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+@section Styles {
+    <style>
+        /* Hero */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 80px 0;
+            border-radius: 12px;
+            background: linear-gradient(135deg,#2b6cb0 0%, #2f855a 100%);
+            color: #fff;
+        }
+
+        .hero-inner { position: relative; z-index: 2; }
+
+        .hero .subtitle { color: rgba(255,255,255,0.9); font-size:1.05rem; }
+
+        /* phone mockup previews */
+        .mockups { display:flex; gap:18px; align-items:center; justify-content:center; }
+        .phone {
+            width: 160px;
+            height: 320px;
+            border-radius: 28px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(248,249,250,0.9));
+            box-shadow: 0 20px 40px rgba(12,20,40,0.18);
+            border: 6px solid rgba(255,255,255,0.6);
+            transform: rotate(-6deg) translateY(6px);
+            overflow:hidden;
+            position:relative;
+        }
+        .phone:nth-child(2) { transform: scale(1.05) rotate(-2deg); }
+        .phone:nth-child(3) { transform: rotate(6deg) translateY(-6px); }
+        .phone .screen { position:absolute; inset:12px; border-radius:18px; background:linear-gradient(180deg,#fff,#f3f6fb); overflow:auto; }
+        .phone .screen .mini-header { height:56px; background:linear-gradient(90deg,#6c5ce7,#00b894); color:white; display:flex; align-items:center; padding:8px 10px; font-weight:600; }
+        .phone .screen .mini-content { padding:10px; font-size:12px; color:#334155; }
+
+        /* floating illusion shapes */
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(18px);
+            opacity: 0.75;
+            transform: translate3d(0,0,0);
+            will-change: transform, opacity;
+        }
+
+        .shape.s1 { width: 360px; height: 360px; background: rgba(255,255,255,0.06); top: -80px; right: -80px; }
+        .shape.s2 { width: 220px; height: 220px; background: rgba(255,255,255,0.04); bottom: -40px; left: -40px; }
+        .shape.s3 { width: 120px; height: 120px; background: rgba(255,255,255,0.08); top: 40%; left: 60%; }
+
+        /* Feature cards */
+        .features { margin-top: 32px; }
+
+        .feature-card {
+            background: rgba(255,255,255,0.98);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(12,20,40,0.08);
+            transition: transform 250ms ease, box-shadow 250ms ease;
+            transform-style: preserve-3d;
+        }
+
+        .feature-card:hover { transform: translateY(-8px) rotateX(4deg); box-shadow: 0 18px 40px rgba(12,20,40,0.12); }
+
+        .feature-icon { font-size: 34px; color: #2b6cb0; }
+
+        /* responsive tweaks */
+        @@media (max-width: 767px) {
+            .hero { padding: 40px 0; }
+            .shape.s1 { display:none; }
+        }
+    </style>
+}
+
+<section class="hero">
+    <div class="shape s1" data-move-factor="-15"></div>
+    <div class="shape s2" data-move-factor="10"></div>
+    <div class="shape s3" data-move-factor="6"></div>
+
+    <div class="container hero-inner">
+        <div class="row align-items-center">
+            <div class="col-lg-6 text-white">
+                <h1 class="display-4 fw-bold">Smart Student Management</h1>
+                <p class="subtitle">Manage students, admins and courses from a single responsive dashboard with quick actions and insights.</p>
+
+                <div class="mt-4">
+                    <a class="btn btn-light btn-lg me-2" asp-controller="Admin" asp-action="AdminLogin">
+                        <i class="bi bi-box-arrow-in-right"></i> Admin Login
+                    </a>
+                    <a class="btn btn-outline-light btn-lg" asp-controller="Admin" asp-action="AdminRegister">Register</a>
+                </div>
+            </div>
+
+            <div class="col-lg-6 text-center d-none d-lg-block">
+                <div class="mockups">
+                    <div class="phone">
+                        <div class="screen">
+                            <div class="mini-header">CampusCore</div>
+                            <div class="mini-content">
+                                <div style="height:140px;background:linear-gradient(90deg,#e3f2fd,#f1f5f9);border-radius:8px;margin-bottom:8px"></div>
+                                <div style="height:10px;background:#e6eef8;border-radius:6px;margin-bottom:6px"></div>
+                                <div style="height:10px;background:#e6eef8;border-radius:6px;width:80%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="phone">
+                        <div class="screen">
+                            <div class="mini-header">Profile</div>
+                            <div class="mini-content">
+                                <div style="display:flex;gap:8px;align-items:center">
+                                    <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(90deg,#a78bfa,#60a5fa)"></div>
+                                    <div style="flex:1">
+                                        <div style="height:10px;background:#e6eef8;border-radius:6px;margin-bottom:6px;width:70%"></div>
+                                        <div style="height:8px;background:#f1f5f9;border-radius:6px;width:40%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="phone">
+                        <div class="screen">
+                            <div class="mini-header">Feed</div>
+                            <div class="mini-content">
+                                <div style="height:10px;background:#e6eef8;border-radius:6px;margin-bottom:6px;width:90%"></div>
+                                <div style="height:10px;background:#f1f5f9;border-radius:6px;margin-bottom:6px;width:65%"></div>
+                                <div style="height:10px;background:#e6eef8;border-radius:6px;width:80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row features">
+            <div class="col-md-4 mb-3">
+                <div class="feature-card text-center">
+                    <i class="bi bi-people-fill feature-icon"></i>
+                    <h5 class="mt-3">Users</h5>
+                    <p class="text-muted">Create and manage students, admins and HODs.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="feature-card text-center">
+                    <i class="bi bi-box-seam feature-icon text-success"></i>
+                    <h5 class="mt-3">Products</h5>
+                    <p class="text-muted">Inventory and course materials tracking.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="feature-card text-center">
+                    <i class="bi bi-bar-chart-line feature-icon text-info"></i>
+                    <h5 class="mt-3">Insights</h5>
+                    <p class="text-muted">Quick stats and visual reports.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end container -->
+</section>
+
+@section Scripts {
+    <script>
+        // small parallax illusion for floating shapes
+        (function(){
+            const hero = document.querySelector('.hero');
+            if(!hero) return;
+            const shapes = hero.querySelectorAll('.shape');
+
+            function onMove(e){
+                const rect = hero.getBoundingClientRect();
+                const cx = rect.left + rect.width/2;
+                const cy = rect.top + rect.height/2;
+                const pointerX = (e.clientX || (e.touches && e.touches[0].clientX)) || cx;
+                const pointerY = (e.clientY || (e.touches && e.touches[0].clientY)) || cy;
+                const dx = (pointerX - cx) / rect.width;
+                const dy = (pointerY - cy) / rect.height;
+
+                shapes.forEach(s => {
+                    const f = parseFloat(s.dataset.moveFactor) || 6;
+                    const tx = dx * f * -1;
+                    const ty = dy * f * -1;
+                    s.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+                });
+            }
+
+            hero.addEventListener('mousemove', onMove);
+            hero.addEventListener('touchmove', onMove, {passive:true});
+        })();
+
+        // simple tilt effect for feature cards
+        (function(){
+            const cards = document.querySelectorAll('.feature-card');
+            cards.forEach(card => {
+                card.addEventListener('mousemove', function(e){
+                    const r = card.getBoundingClientRect();
+                    const px = (e.clientX - r.left) / r.width;
+                    const py = (e.clientY - r.top) / r.height;
+                    const rx = (py - 0.5) * 6; // rotateX
+                    const ry = (px - 0.5) * -6; // rotateY
+                    card.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(6px)`;
+                });
+                card.addEventListener('mouseleave', function(){
+                    card.style.transform = '';
+                });
+            });
+        })();
+    </script>
+}
